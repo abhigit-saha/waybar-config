@@ -1,0 +1,73 @@
+/* ---- 💫 https://github.com/JaKooLit 💫 ---- */
+// ### DEFAULT Laptop  - Top ### //
+{
+"include": [
+  "$HOME/.config/waybar/Modules",
+  "$HOME/.config/waybar/ModulesWorkspaces",
+  "$HOME/.config/waybar/ModulesCustom",
+  "$HOME/.config/waybar/ModulesGroups",
+  "$HOME/.config/waybar/UserModules",
+  ],
+"layer": "top",
+//"mode": "dock",
+"exclusive": true,
+"passthrough": false,
+"position": "top",
+"spacing": 3,
+"fixed-center": true,
+"ipc": true,
+"margin-top": 3,
+"margin-left": 8,
+"margin-right": 8,
+"modules-left": [
+	"custom/separator#blank",
+	"custom/cava_mviz",
+	"custom/separator#blank",
+	"custom/playerctl",
+	"custom/separator#blank_2",
+	"hyprland/window",
+	],
+"modules-center": [
+	"clock",
+        "custom/pomodoro",
+	"custom/question-counter",
+	"custom/separator#dot-line",
+	],
+"modules-right": [ 
+	"custom/wlsunset",
+	"tray",
+	"network#speed",
+	"custom/separator#dot-line",
+	"group/laptop",
+	"custom/separator#dot-line",
+	"group/mobo_drawer",
+	"custom/separator#line",  
+	"group/audio",
+	"custom/separator#dot-line", 
+	"group/status",
+	],
+// Question Counter Widget
+"custom/question-counter": {
+	"format": "📝 {}",
+	"exec": "$HOME/.config/waybar/scripts/question-counter.sh",
+	"exec-on-event": true,
+	"on-click": "$HOME/.config/waybar/scripts/question-counter.sh increment",
+	"on-click-right": "$HOME/.config/waybar/scripts/question-counter.sh reset",
+	"signal": 8,
+	"interval": "once",
+	"tooltip": true,
+	"tooltip-format": "Questions today\nLeft click: +1\nRight click: Reset"
+	},
+	"custom/wlsunset": {
+    "format": "{} ",
+    "exec": "$HOME/.config/waybar/scripts/wlsunset-status.sh",
+    "interval": 5,
+    "tooltip": true
+  },
+  "custom/wl-gammarelay-brightness": {
+    "format": "{} ",
+    "exec": "wl-gammarelay --subscribe Brightness",
+    "on-click": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateBrightness d +0.02",
+    "on-click-right": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateBrightness d -0.02"
+  }
+} 
